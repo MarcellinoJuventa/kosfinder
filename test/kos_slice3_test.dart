@@ -12,6 +12,19 @@ class _FakeKosRepository implements KosRepository {
 
   @override
   Future<List<Kos>> fetchAllKos() async => items;
+
+  @override
+  Future<List<Kos>> fetchOwnerKos(String ownerId) async =>
+      items.where((e) => e.ownerId == ownerId).toList();
+
+  @override
+  Future<Kos> createKos(Kos kos) async => kos;
+
+  @override
+  Future<Kos> updateKos(Kos kos) async => kos;
+
+  @override
+  Future<void> deleteKos({required String id, required String ownerId}) async {}
 }
 
 void main() {

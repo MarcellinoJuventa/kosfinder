@@ -21,6 +21,6 @@ Setiap task dikerjakan **satu per satu** secara berurutan. Format: `- [ ] **ID**
 - [x] **S4-T3** — Tambah unit/widget test untuk `AuthProvider` dan `AuthScreen` (login sukses, gagal, register, logout). (`US03`)
 
 ## Slice 5 — Kelola Kos Pemilik (CRUD) & Perlindungan RLS
-- [ ] **S5-T1** — Tambah operasi `fetchOwnerKos`, `createKos`, `updateKos`, dan `deleteKos` di `KosRepository` dan `KosProvider` dengan penanganan error RLS. (`US04`, `US05`)
+- [x] **S5-T1** — Tambah operasi `fetchOwnerKos`, `createKos`, `updateKos`, dan `deleteKos` di `KosRepository` dan `KosProvider` dengan penanganan error RLS. (`US04`, `US05`)
 - [ ] **S5-T2** — Buat `OwnerDashboardScreen` (daftar kos milik sendiri + aksi hapus) dan `KosFormScreen` (tambah/edit kos termasuk `price` numerik & `available_rooms`). (`US04`, `US05`)
 - [ ] **S5-T3** — Tambah unit/widget test untuk CRUD kos pemilik dan skenario penolakan ubah/hapus kos milik pemilik lain. (`US04-AC3`)
