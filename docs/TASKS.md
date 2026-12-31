@@ -16,7 +16,7 @@ Setiap task dikerjakan **satu per satu** secara berurutan. Format: `- [ ] **ID**
 - [x] **S3-T2** — Tambah unit/widget test untuk pencarian, filter harga maksimal, hasil kosong, dan reset filter. (`US02`)
 
 ## Slice 4 — Autentikasi Pemilik Kos
-- [ ] **S4-T1** — Buat `AuthRepository` dan `AuthProvider` untuk register, login, logout, dan status sesi Supabase Auth. (`US03`)
+- [x] **S4-T1** — Buat `AuthRepository` dan `AuthProvider` untuk register, login, logout, dan status sesi Supabase Auth. (`US03`)
 - [ ] **S4-T2** — Buat `AuthScreen` (Login & Register pemilik dengan validasi input dan pesan error) serta hubungkan ke tombol Kelola Kos / Logout. (`US03`)
 - [ ] **S4-T3** — Tambah unit/widget test untuk `AuthProvider` dan `AuthScreen` (login sukses, gagal, register, logout). (`US03`)
 
