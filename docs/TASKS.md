@@ -12,7 +12,7 @@ Setiap task dikerjakan **satu per satu** secara berurutan. Format: `- [ ] **ID**
 - [x] **S2-T3** — Tambah unit/widget test untuk `KosProvider`, `KosListScreen`, dan `KosDetailScreen` (data normal, kosong, error, dan kamar penuh). (`US01`, `US05`)
 
 ## Slice 3 — Pencarian & Filter Harga Maksimal
-- [ ] **S3-T1** — Implementasikan pencarian nama/alamat (case-insensitive) dan filter harga maksimal pada `KosProvider` serta kontrol pencarian/filter di `KosListScreen`. (`US02`)
+- [x] **S3-T1** — Implementasikan pencarian nama/alamat (case-insensitive) dan filter harga maksimal pada `KosProvider` serta kontrol pencarian/filter di `KosListScreen`. (`US02`)
 - [ ] **S3-T2** — Tambah unit/widget test untuk pencarian, filter harga maksimal, hasil kosong, dan reset filter. (`US02`)
 
 ## Slice 4 — Autentikasi Pemilik Kos

@@ -15,6 +15,9 @@ class KosListScreen extends StatefulWidget {
 }
 
 class _KosListScreenState extends State<KosListScreen> {
+  final _searchController = TextEditingController();
+  final _maxPriceController = TextEditingController();
+
   @override
   void initState() {
     super.initState();
@@ -25,6 +28,19 @@ class _KosListScreenState extends State<KosListScreen> {
         provider.loadKos();
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _maxPriceController.dispose();
+    super.dispose();
+  }
+
+  void _resetFilters(KosProvider provider) {
+    _searchController.clear();
+    _maxPriceController.clear();
+    provider.resetFilters();
   }
 
   @override
@@ -46,7 +62,60 @@ class _KosListScreenState extends State<KosListScreen> {
           ),
         ],
       ),
-      body: _buildBody(context, provider),
+      body: Column(
+        children: [
+          _buildFilterBar(provider),
+          Expanded(child: _buildBody(context, provider)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFilterBar(KosProvider provider) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      child: Column(
+        children: [
+          TextField(
+            controller: _searchController,
+            decoration: const InputDecoration(
+              hintText: 'Cari nama atau alamat kos...',
+              prefixIcon: Icon(Icons.search),
+              border: OutlineInputBorder(),
+              isDense: true,
+            ),
+            onChanged: provider.setSearchQuery,
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: _maxPriceController,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    hintText: 'Harga maks (Rp)',
+                    prefixIcon: Icon(Icons.payments_outlined),
+                    border: OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                  onChanged: (value) {
+                    final parsed = int.tryParse(value.trim());
+                    provider.setMaxPrice(parsed);
+                  },
+                ),
+              ),
+              if (provider.hasActiveFilter) ...[
+                const SizedBox(width: 8),
+                TextButton(
+                  onPressed: () => _resetFilters(provider),
+                  child: const Text('Reset'),
+                ),
+              ],
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -100,14 +169,38 @@ class _KosListScreenState extends State<KosListScreen> {
           ),
         );
       case KosViewState.data:
+        final items = provider.items;
+        if (items.isEmpty) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.search_off, size: 48),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Tidak ada kos yang cocok dengan filter.',
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 16),
+                  OutlinedButton(
+                    onPressed: () => _resetFilters(provider),
+                    child: const Text('Reset Filter'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
         return RefreshIndicator(
           onRefresh: provider.loadKos,
           child: ListView.separated(
             padding: const EdgeInsets.all(16),
-            itemCount: provider.items.length,
+            itemCount: items.length,
             separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
-              final kos = provider.items[index];
+              final kos = items[index];
               return _KosCard(
                 kos: kos,
                 onTap: () {
