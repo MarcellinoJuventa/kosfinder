@@ -9,7 +9,7 @@ Setiap task dikerjakan **satu per satu** secara berurutan. Format: `- [ ] **ID**
 ## Slice 2 — Daftar Kos, Detail Kos, & Status Kamar
 - [x] **S2-T1** — Buat `KosRepository` (interface + implementasi Supabase) dan `KosProvider` dengan state `loading`, `empty`, `error`, dan `data`. (`US01`)
 - [x] **S2-T2** — Buat `KosListScreen` (daftar kos, state kosong, error + coba lagi) dan `KosDetailScreen` (detail lengkap, WhatsApp, status `"Penuh"` saat `available_rooms == 0`). (`US01`, `US05`)
-- [ ] **S2-T3** — Tambah unit/widget test untuk `KosProvider`, `KosListScreen`, dan `KosDetailScreen` (data normal, kosong, error, dan kamar penuh). (`US01`, `US05`)
+- [x] **S2-T3** — Tambah unit/widget test untuk `KosProvider`, `KosListScreen`, dan `KosDetailScreen` (data normal, kosong, error, dan kamar penuh). (`US01`, `US05`)
 
 ## Slice 3 — Pencarian & Filter Harga Maksimal
 - [ ] **S3-T1** — Implementasikan pencarian nama/alamat (case-insensitive) dan filter harga maksimal pada `KosProvider` serta kontrol pencarian/filter di `KosListScreen`. (`US02`)
