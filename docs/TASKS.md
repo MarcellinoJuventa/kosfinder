@@ -13,7 +13,7 @@ Setiap task dikerjakan **satu per satu** secara berurutan. Format: `- [ ] **ID**
 
 ## Slice 3 — Pencarian & Filter Harga Maksimal
 - [x] **S3-T1** — Implementasikan pencarian nama/alamat (case-insensitive) dan filter harga maksimal pada `KosProvider` serta kontrol pencarian/filter di `KosListScreen`. (`US02`)
-- [ ] **S3-T2** — Tambah unit/widget test untuk pencarian, filter harga maksimal, hasil kosong, dan reset filter. (`US02`)
+- [x] **S3-T2** — Tambah unit/widget test untuk pencarian, filter harga maksimal, hasil kosong, dan reset filter. (`US02`)
 
 ## Slice 4 — Autentikasi Pemilik Kos
 - [ ] **S4-T1** — Buat `AuthRepository` dan `AuthProvider` untuk register, login, logout, dan status sesi Supabase Auth. (`US03`)
