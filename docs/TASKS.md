@@ -3,7 +3,7 @@
 Setiap task dikerjakan **satu per satu** secara berurutan. Format: `- [ ] **ID** — Deskripsi (Acuan)`.
 
 ## Slice 1 — Fondasi, Konfigurasi, & Halaman Tentang
-- [ ] **S1-T1** — Tambah paket `provider` dan `supabase_flutter` di `pubspec.yaml`, serta siapkan konfigurasi `--dart-define` (`SUPABASE_URL`, `SUPABASE_ANON_KEY`) di `lib/core/config.dart`. (Arsitektur)
+- [x] **S1-T1** — Tambah paket `provider` dan `supabase_flutter` di `pubspec.yaml`, serta siapkan konfigurasi `--dart-define` (`SUPABASE_URL`, `SUPABASE_ANON_KEY`) di `lib/core/config.dart`. (Arsitektur)
 - [ ] **S1-T2** — Buat model `Kos`, kerangka `MaterialApp` + `MultiProvider`, dan `AboutScreen` yang menampilkan `2415051060 - Marcellino Juventa Kurniantara` beserta widget test. (PRD §6)
 
 ## Slice 2 — Daftar Kos, Detail Kos, & Status Kamar
