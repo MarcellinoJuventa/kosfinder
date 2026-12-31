@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../models/kos.dart';
+import '../providers/auth_provider.dart';
 import '../providers/kos_provider.dart';
 import 'about_screen.dart';
+import 'auth_screen.dart';
 import 'kos_detail_screen.dart';
 
 /// Halaman utama daftar kos untuk mahasiswa/pengunjung.
@@ -46,11 +48,39 @@ class _KosListScreenState extends State<KosListScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<KosProvider>();
+    final auth = context.watch<AuthProvider>();
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('KosFinder'),
         actions: [
+          if (auth.isAuthenticated) ...[
+            IconButton(
+              tooltip: 'Kelola Kos',
+              icon: const Icon(Icons.store_mall_directory_outlined),
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Masuk sebagai ${auth.user?.email ?? ''}'),
+                  ),
+                );
+              },
+            ),
+            IconButton(
+              tooltip: 'Keluar',
+              icon: const Icon(Icons.logout),
+              onPressed: auth.logout,
+            ),
+          ] else
+            IconButton(
+              tooltip: 'Masuk Pemilik',
+              icon: const Icon(Icons.login),
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const AuthScreen()),
+                );
+              },
+            ),
           IconButton(
             tooltip: 'Tentang Aplikasi',
             icon: const Icon(Icons.info_outline),
