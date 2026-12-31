@@ -7,7 +7,7 @@ Setiap task dikerjakan **satu per satu** secara berurutan. Format: `- [ ] **ID**
 - [x] **S1-T2** — Buat model `Kos`, kerangka `MaterialApp` + `MultiProvider`, dan `AboutScreen` yang menampilkan `2415051060 - Marcellino Juventa Kurniantara` beserta widget test. (PRD §6)
 
 ## Slice 2 — Daftar Kos, Detail Kos, & Status Kamar
-- [ ] **S2-T1** — Buat `KosRepository` (interface + implementasi Supabase) dan `KosProvider` dengan state `loading`, `empty`, `error`, dan `data`. (`US01`)
+- [x] **S2-T1** — Buat `KosRepository` (interface + implementasi Supabase) dan `KosProvider` dengan state `loading`, `empty`, `error`, dan `data`. (`US01`)
 - [ ] **S2-T2** — Buat `KosListScreen` (daftar kos, state kosong, error + coba lagi) dan `KosDetailScreen` (detail lengkap, WhatsApp, status `"Penuh"` saat `available_rooms == 0`). (`US01`, `US05`)
 - [ ] **S2-T3** — Tambah unit/widget test untuk `KosProvider`, `KosListScreen`, dan `KosDetailScreen` (data normal, kosong, error, dan kamar penuh). (`US01`, `US05`)
 

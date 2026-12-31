@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/config.dart';
+import 'providers/kos_provider.dart';
+import 'repositories/kos_repository.dart';
 import 'screens/about_screen.dart';
 
 Future<void> main() async {
@@ -20,13 +22,24 @@ Future<void> main() async {
 
 /// Root widget aplikasi KosFinder.
 class KosFinderApp extends StatelessWidget {
-  const KosFinderApp({super.key});
+  const KosFinderApp({super.key, this.kosRepository});
+
+  final KosRepository? kosRepository;
 
   @override
   Widget build(BuildContext context) {
+    final repository =
+        kosRepository ??
+        (AppConfig.isSupabaseConfigured
+            ? SupabaseKosRepository()
+            : OfflineFallbackKosRepository());
+
     return MultiProvider(
       providers: [
         Provider<bool>.value(value: AppConfig.isSupabaseConfigured),
+        ChangeNotifierProvider<KosProvider>(
+          create: (_) => KosProvider(repository: repository),
+        ),
       ],
       child: MaterialApp(
         title: 'KosFinder',
