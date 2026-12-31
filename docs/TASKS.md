@@ -18,7 +18,7 @@ Setiap task dikerjakan **satu per satu** secara berurutan. Format: `- [ ] **ID**
 ## Slice 4 — Autentikasi Pemilik Kos
 - [x] **S4-T1** — Buat `AuthRepository` dan `AuthProvider` untuk register, login, logout, dan status sesi Supabase Auth. (`US03`)
 - [x] **S4-T2** — Buat `AuthScreen` (Login & Register pemilik dengan validasi input dan pesan error) serta hubungkan ke tombol Kelola Kos / Logout. (`US03`)
-- [ ] **S4-T3** — Tambah unit/widget test untuk `AuthProvider` dan `AuthScreen` (login sukses, gagal, register, logout). (`US03`)
+- [x] **S4-T3** — Tambah unit/widget test untuk `AuthProvider` dan `AuthScreen` (login sukses, gagal, register, logout). (`US03`)
 
 ## Slice 5 — Kelola Kos Pemilik (CRUD) & Perlindungan RLS
 - [ ] **S5-T1** — Tambah operasi `fetchOwnerKos`, `createKos`, `updateKos`, dan `deleteKos` di `KosRepository` dan `KosProvider` dengan penanganan error RLS. (`US04`, `US05`)
