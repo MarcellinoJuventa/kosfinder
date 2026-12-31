@@ -1,30 +1,39 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:kosfinder/main.dart';
+import 'package:kosfinder/models/kos.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Menampilkan KosFinder dan navigasi ke halaman Tentang', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const KosFinderApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('KosFinder'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.tap(find.byIcon(Icons.info_outline));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Tentang Aplikasi'), findsOneWidget);
+    expect(
+      find.text('2415051060 - Marcellino Juventa Kurniantara'),
+      findsOneWidget,
+    );
+  });
+
+  test('Model Kos memetakan data dan status penuh dengan benar', () {
+    final kos = Kos.fromMap({
+      'id': 'k1',
+      'owner_id': 'u1',
+      'name': 'Kos Melati',
+      'address': 'Jl. Udayana No. 10',
+      'price': 750000,
+      'facilities': 'WiFi, AC',
+      'whatsapp': '08123456789',
+      'available_rooms': 0,
+    });
+
+    expect(kos.isFull, isTrue);
+    expect(kos.formattedPrice, 'Rp 750.000 / bulan');
   });
 }
