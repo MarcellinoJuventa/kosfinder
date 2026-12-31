@@ -7,6 +7,7 @@ import '../providers/kos_provider.dart';
 import 'about_screen.dart';
 import 'auth_screen.dart';
 import 'kos_detail_screen.dart';
+import 'owner_dashboard_screen.dart';
 
 /// Halaman utama daftar kos untuk mahasiswa/pengunjung.
 class KosListScreen extends StatefulWidget {
@@ -59,9 +60,9 @@ class _KosListScreenState extends State<KosListScreen> {
               tooltip: 'Kelola Kos',
               icon: const Icon(Icons.store_mall_directory_outlined),
               onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Masuk sebagai ${auth.user?.email ?? ''}'),
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const OwnerDashboardScreen(),
                   ),
                 );
               },
